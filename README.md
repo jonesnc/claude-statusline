@@ -4,7 +4,8 @@ A fast, width-adaptive statusline for [Claude Code](https://claude.com/claude-co
 
 One line, right-sized to your terminal: model, path, git branch + dirty counts, context bar, quota levels, burn rate, and a quota-cap ETA. Everything is cached in `/dev/shm` and refreshed in detached background processes, so a render is ~200µs on a cache hit and never blocks your prompt.
 
-> This repo also contains a legacy C implementation (`statusline.c`, `Makefile.c-legacy`). It is no longer the one being developed — everything below is the Odin workflow.
+> [!WARNING]
+> **The C implementation is deprecated and will be removed.** `statusline.c` and `Makefile.c-legacy` are no longer developed and lack current features (split layout, PR, cache, effort). Never install it as your statusline. `make` and `make install` build and install the Odin version; the C build is only reachable through the explicit `make c-legacy` / `make install-c-legacy` targets. Everything below is the Odin workflow.
 
 ## Requirements
 
@@ -38,7 +39,7 @@ Built with `-microarch:native` on the ITADM server's Cascade Lake Xeon, so **it 
 ```sh
 git clone git@github.com:jonesnc/claude-statusline.git ~/Projects/claude-statusline
 cd ~/Projects/claude-statusline
-make install-odin
+make install        # alias for make install-odin
 ```
 
 That builds `statusline_odin` and copies it to `~/.claude/statusline`. Requires an Odin toolchain. In exchange you get [auto-update](#auto-update) and a tree you can edit.

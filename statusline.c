@@ -1,3 +1,10 @@
+// ============================================================
+// LEGACY / DEPRECATED. This C implementation is no longer
+// developed, lacks current features (split layout, PR, cache,
+// effort, ...), and will be removed. The statusline is
+// statusline.odin: install with `make install`.
+// ============================================================
+//
 // Claude Code Statusline - C Version
 //
 // Full port of the Odin statusline with all features:
