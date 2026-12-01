@@ -18,15 +18,15 @@ echo ""
 
 # Build both versions first
 echo "Building..."
-make -s statusline 2>/dev/null
+make -s statusline_c 2>/dev/null
 odin build . -o:speed -no-bounds-check -disable-assert -microarch:native -out:statusline_odin 2>/dev/null
 echo ""
 
 # C version
-echo "C version (./statusline):"
+echo "C version, legacy (./statusline_c):"
 C_START=$(date +%s%N)
 for i in $(seq 1 $ITERATIONS); do
-    echo "$INPUT" | ./statusline > /dev/null
+    echo "$INPUT" | ./statusline_c > /dev/null
 done
 C_END=$(date +%s%N)
 C_TIME=$(( (C_END - C_START) / 1000000 ))

@@ -1,3 +1,6 @@
+#~ LEGACY / DEPRECATED: the C build is no longer developed and will be
+#~ removed. Use the Odin build: `make install` in the main Makefile.
+
 #~ nj: Claude Statusline Build
 
 CC       := cc
