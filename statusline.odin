@@ -976,15 +976,13 @@ abbreviate_model :: proc(abbrev_buf: []u8, model: string) -> string {
 /* Context Bar (Compact block style)                                          */
 /* -------------------------------------------------------------------------- */
 
-// Nerd Font v3 progress glyphs (Fira Code U+EE00-EE05): a rounded pill,
-// start/middle/end cells each in an outlined (empty) and solid (filled) form.
-// Every cell -- filled or outlined -- takes the gradient colour of its
-// position, so the empty outline previews the ramp. Chosen 2026-10-09 from a
-// demo; full-strength colours also survive Ghostty's minimum-contrast, which
-// had washed the earlier dim braille track to uniform gray. No partial
-// glyphs exist, so the fill moves in whole cells.
-FIRA_EMPTY := [3]string{"\uee00", "\uee01", "\uee02"}
-FIRA_FULL := [3]string{"\uee03", "\uee04", "\uee05"}
+// Filled cells are full blocks; the remaining track is all-dot braille, both
+// in the gradient colour of their position, so the track previews the ramp.
+// Chosen 2026-12-10 from a demo (replaced the Fira Code U+EE00-EE05 pill).
+// Full-strength colours survive Ghostty's minimum-contrast, which had washed
+// an earlier dim braille track to uniform gray. The fill moves in whole cells.
+BAR_FULL :: "\u2588"  // █
+BAR_EMPTY :: "\u28ff" // ⣿
 
 RGB :: [3]f64
 mix_rgb :: proc(a, b: RGB, t: f64) -> RGB {
@@ -1050,9 +1048,8 @@ make_context_bar :: proc(
     // Bar: colour keyed on the cell's centre so 5- and 10-wide bars share
     // one gradient.
     for cell in 0 ..< WIDTH {
-        part := cell == 0 ? 0 : cell == WIDTH - 1 ? 2 : 1
         pos += put_rgb(bar_buf[pos:], 38, heat_rgb((f64(cell) + 0.5) / f64(WIDTH)))
-        glyph := cell < filled ? FIRA_FULL[part] : FIRA_EMPTY[part]
+        glyph := cell < filled ? BAR_FULL : BAR_EMPTY
         pos += copy(bar_buf[pos:], glyph)
     }
 
